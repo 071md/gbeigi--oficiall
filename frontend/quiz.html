@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gbe Igi - Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Canvas para folhas -->
+  <canvas id="leaf-canvas" aria-hidden="true"></canvas>
+
+  <header>
+    <h1>Gbe Igi</h1>
+    <nav>
+      <button onclick="window.location.href='index.html'">Início</button>
+      <button onclick="window.location.href='guia.html'">Guia</button>
+      <button onclick="window.location.href='mitos.html'">Mitos</button>
+      <button onclick="window.location.href='duvida.html'">Dúvidas</button>
+    </nav>
+  </header>
+
+
+  <section id="quiz-section" aria-label="Quiz Gbe Igi">
+    <h2>Quiz Ambiental</h2>
+    <div id="quiz-container">
+      <p id="question-text">Carregando pergunta...</p>
+      <div id="options-container"></div>
+      <button id="next-button" disabled>Próxima</button>
+    </div>
+    <p id="quiz-message" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="ranking-section" aria-label="Ranking do Gbe Igi">
+    <h2>Ranking Top 10</h2>
+    <ol id="ranking-list">
+      <li>Carregando...</li>
+    </ol>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

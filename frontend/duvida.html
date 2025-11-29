@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gbe Igi - Dúvidas / Feedback</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Canvas para folhas -->
+  <canvas id="leaf-canvas" aria-hidden="true"></canvas>
+
+
+  <header>
+    <h1>Gbe Igi</h1>
+    <nav>
+      <button onclick="window.location.href='index.html'">Início</button>
+      <button onclick="window.location.href='quiz.html'">Quiz</button>
+      <button onclick="window.location.href='guia.html'">Guia</button>
+      <button onclick="window.location.href='mitos.html'">Mitos</button>
+    </nav>
+  </header>
+
+
+  <section id="duvida-section" aria-label="Formulário de dúvidas e feedback">
+    <h2>Envie sua dúvida ou feedback</h2>
+    <form id="duvida-form">
+      <label for="nome">Nome:</label>
+      <input type="text" id="nome" name="nome" required aria-required="true">
+
+      <label for="email">E-mail:</label>
+      <input type="email" id="email" name="email" required aria-required="true">
+
+      <label for="mensagem">Mensagem:</label>
+      <textarea id="mensagem" name="mensagem" rows="5" required aria-required="true"></textarea>
+
+      <button type="submit">Enviar</button>
+    </form>
+    <p id="duvida-message" role="status" aria-live="polite"></p>
+  </section>
+
+  <script>
+    const duvidaForm = document.getElementById('duvida-form');
+    const duvidaMessage = document.getElementById('duvida-message');
+
+    duvidaForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const mensagem = document.getElementById('mensagem').value.trim();
+
+      if (!nome || !email || !mensagem) {
+        duvidaMessage.textContent = 'Por favor, preencha todos os campos.';
+        return;
+      }
+
+      duvidaMessage.textContent = 'Enviando...';
+
+      try {
+        const response = await fetch('http://localhost:3000/api/feedback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nome, email, mensagem })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          duvidaMessage.textContent = '✅ Mensagem enviada com sucesso! Obrigado pelo feedback.';
+          duvidaForm.reset();
+        } else {
+          duvidaMessage.textContent = `❌ Erro: ${data.error}`;
+        }
+      } catch (err) {
+        duvidaMessage.textContent = '❌ Não foi possível enviar. Tente novamente.';
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+</html>

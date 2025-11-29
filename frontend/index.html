@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gbe Igi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap topbar">
+    <div class="logo">
+      <div class="logo-badge">🌱</div>
+      <span>Gbe Igi</span>
+    </div>
+    <nav>
+      <button class="tab" data-target="home" aria-current="page">Início</button>
+      <button class="tab" data-target="quiz">Quiz</button>
+      <button class="tab" data-target="ranking">Ranking</button>
+      <button class="tab" data-target="mitos">Mitos</button>
+      <button class="tab" data-target="guia">Guia</button>
+      <button class="tab" data-target="feedback">Feedback</button>
+      <button class="tab" id="shareBtn">Compartilhar</button>
+    </nav>
+  </div>
+</header>
+
+
+<main>
+  <div id="leaves"></div>
+
+  <section id="home" class="active">
+    <div class="hero">
+      <div>
+        <h1>Educação Ambiental 🍃</h1>
+        <p> A Educação Ambiental é um processo contínuo de aprendizado que nos convida a repensar nossa relação com o planeta. Mais do que simplesmente transmitir informações, ela busca despertar a consciência sobre a importância de preservar o meio ambiente e promover um relacionamento equilibrado entre o ser humano e a natureza. Ela estimula atitudes e comportamentos sustentáveis, incentivando a reflexão e a ação responsável em nosso cotidiano.
+Entender a Educação Ambiental é fundamental para formar cidadãos conscientes, críticos e comprometidos com o bem-estar coletivo e a qualidade de vida das futuras gerações.
+</p>
+<h1>Por que essa jornada é importante?</h1> 
+<p>A Educação Ambiental é vital para todos nós:
+ Conscientização: Ajuda as pessoas a entenderem os problemas ambientais e suas causas.
+ Responsabilidade social: Promove o senso de pertencimento e o cuidado com a comunidade e o planeta.
+ Sustentabilidade: Contribui diretamente para o desenvolvimento de sociedades mais equilibradas e resilientes.
+A beleza dessa jornada é que ela não se limita às escolas
+   Ela pode (e deve) estar presente em todos os espaços. Cuidar do meio ambiente é um dever compartilhado.</p>
+
+    <p>Muitas pessoas ainda se perguntam qual a importância da educação ambiental nas escolas, sendo que esse assunto é central para a formação de cidadãos responsáveis.
+Ela é fundamental para formar cidadãos conscientes, críticos e comprometidos com o bem-estar coletivo e a qualidade de vida das futuras gerações. </p>
+
+        <div class="inline">
+          <span class="chip">Conscientização</span>
+          <span class="chip">Sustentabilidade</span>
+          <span class="chip">Reciclagem</span>
+        </div>
+      </div>
+      <div>
+        <h2>Mitos sobre Educação Ambiental</h2>
+        <p>A Educação Ambiental tem como objetivo conscientizar as pessoas sobre a importância de preservar o meio ambiente e promover ações sustentáveis no dia a dia. Quando falamos em mitigação, estamos nos referindo à redução dos impactos ambientais negativos causados pela ação humana, como a poluição, o desperdício de recursos naturais e as mudanças climáticas. Ou seja, trata-se de educar para transformar comportamentos e, assim, diminuir os danos ao planeta.
+Apesar de sua importância, ainda existem muitos mitos em torno da Educação Ambiental que precisam ser desmentidos para que seu verdadeiro papel seja compreendido.
+</p>
+        <details>
+          <summary> Educação Ambiental é só plantar árvores</summary>
+          <P> A Educação Ambiental vai muito além de plantar árvores. Ela envolve mudanças de atitude, consumo consciente, gestão de resíduos, uso racional da água e da energia, além do respeito à biodiversidade. Não é uma ação isolada, e sim um processo contínuo de formação cidadã.
+          </P>
+        </details>
+        <details>
+          <summary>Só as escolas precisam se preocupar com o meio ambiente.</summary>
+          <p>Todos nós podemos agir, independentemente da escola.</p>
+        </details>
+        <details>
+          <summary>Educação ambiental é apenas sobre reciclagem.</summary>
+          <p>Ela envolve diversos aspectos, como economia de água, energia e consumo consciente.</p>
+        </details>
+        <details>
+          <summary>Jogar só um papelzinho no chão não faz mal</summary>
+          <p>Na verdade, cada pequeno lixo conta. Quando milhões de pessoas pensam assim, o resultado são toneladas de resíduos em ruas, rios e oceanos. Além disso, o lixo entope bueiros e causa enchentes. Nenhum lixo é “pequeno demais” para ser ignorado.</p>
+        </details>
+        <details>
+          <summary>Ações pequenas não fazem diferença.</summary>
+          <p>Pequenas atitudes somam e impactam significativamente o planeta.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <h2>Quiz de Educação Ambiental</h2>
+    <div id="quizStartBox">
+      <p>Digite seu nome para iniciar o quiz:</p>
+      <input type="text" id="userName" placeholder="Nome">
+      <button class="btn" id="startQuizBtn">Iniciar Quiz</button>
+    </div>
+    <div id="quizBox" style="display:none;">
+      <div class="quiz-box">
+        <div id="quizQuestion"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-progress"><div></div></div>
+      </div>
+      <p class="result" id="quizResult"></p>
+    </div>
+  </section>
+
+  <section id="ranking">
+    <h2>Ranking</h2>
+    <table>
+      <thead><tr><th>Posição</th><th>Nome</th><th>Pontos</th></tr></thead>
+      <tbody id="rankingBody"></tbody>
+    </table>
+  </section>
+
+  <section id="mitos">
+  <h2>Mitos sobre Educação Ambiental</h2>
+
+  <details>
+    <summary>Só as escolas precisam se preocupar com o meio ambiente</summary>
+    <p>A responsabilidade é de todos — governos, empresas e cidadãos. A escola é apenas o ponto de partida para a conscientização.</p>
+  </details>
+
+  <details>
+    <summary>Educação ambiental é apenas sobre reciclagem</summary>
+    <p>Ela envolve diversas áreas, como economia de água, energia, consumo consciente e respeito à biodiversidade.</p>
+  </details>
+
+  <details>
+    <summary>Plantar árvores é suficiente para cuidar do planeta</summary>
+    <p>Plantar árvores ajuda, mas é preciso também mudar hábitos de consumo, reduzir o desperdício e preservar os recursos naturais.</p>
+  </details>
+
+  <details>
+    <summary>Ser sustentável é caro</summary>
+    <p>Na verdade, práticas sustentáveis costumam economizar recursos e reduzir gastos. Sustentabilidade é mais consciência do que dinheiro.</p>
+  </details>
+
+  <details>
+    <summary>Educação ambiental é só teoria</summary>
+    <p>Ela é prática e transformadora, promovendo ações como coleta seletiva, hortas comunitárias e campanhas de preservação.</p>
+  </details>
+
+  <details>
+    <summary>Preservar o meio ambiente impede o progresso</summary>
+    <p>O desenvolvimento sustentável mostra que é possível crescer economicamente sem destruir a natureza.</p>
+  </details>
+
+  <details>
+    <summary>Ações pequenas não fazem diferença</summary>
+    <p>Pequenas atitudes somadas geram grandes resultados. A mudança começa com cada um de nós.</p>
+  </details>
+
+  <details>
+    <summary>Jogar só um papelzinho no chão não faz mal</summary>
+    <p>Cada pequeno lixo conta. Quando milhões de pessoas fazem o mesmo, o impacto é enorme nos rios e nas cidades.</p>
+  </details>
+
+  <details>
+    <summary>Reciclar é responsabilidade apenas das empresas</summary>
+    <p>A reciclagem começa em casa, com a separação correta dos resíduos e o apoio às cooperativas de coleta seletiva.</p>
+  </details>
+
+  <details>
+    <summary>Deixar a torneira aberta por um tempinho não muda nada</summary>
+    <p>O desperdício de água é um dos maiores problemas ambientais. Cada litro economizado faz diferença.</p>
+  </details>
+
+  <details>
+    <summary>Usar carro todo dia não polui tanto assim</summary>
+    <p>O transporte individual é um dos principais emissores de gases poluentes. Prefira transporte público, bicicleta ou caminhada quando possível.</p>
+  </details>
+
+  <details>
+    <summary>Comprar produtos novos é sempre melhor do que consertar</summary>
+    <p>Fabricar algo novo consome muitos recursos. Reutilizar, consertar ou doar são formas sustentáveis de reduzir o impacto ambiental.</p>
+  </details>
+
+  <details>
+    <summary>Plástico é reciclável, então posso usar à vontade</summary>
+    <p>A maioria dos plásticos não é reciclada. Reduzir o uso de descartáveis é a forma mais eficaz de combater a poluição.</p>
+  </details>
+
+  <details>
+    <summary>Energia elétrica não polui</summary>
+    <p>Grande parte da energia ainda vem de fontes poluentes. Usar com consciência ajuda a diminuir as emissões de gases do efeito estufa.</p>
+  </details>
+
+</section>
+
+
+  <section id="guia">
+  <h2>Guia de Reciclagem</h2>
+  <table>
+    <thead>
+      <tr><th>Material</th><th>Reciclável?</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Papel branco, jornal, revistas e papelão limpo</td><td class="yes">Sim</td></tr>
+      <tr><td>Papel engordurado, papel higiênico e papel plastificado</td><td class="no">Não</td></tr>
+
+      <tr><td>Garrafas PET, potes, tampas e embalagens plásticas limpas</td><td class="yes">Sim</td></tr>
+      <tr><td>Plástico sujo de comida, adesivos e embalagens metalizadas</td><td class="no">Não</td></tr>
+
+      <tr><td>Garrafas, potes e frascos de vidro sem tampa</td><td class="yes">Sim</td></tr>
+      <tr><td>Espelhos, vidros de janelas, lâmpadas e cristais</td><td class="no">Não</td></tr>
+
+      <tr><td>Latinhas de alumínio, tampas metálicas e arames</td><td class="yes">Sim</td></tr>
+      <tr><td>Latas de tinta, pilhas, baterias e sprays aerossóis</td><td class="no">Não</td></tr>
+
+      <tr><td>Caixas longa vida (leite, suco) limpas e secas</td><td class="yes">Sim</td></tr>
+      <tr><td>Caixas longa vida sujas ou misturadas com resíduos orgânicos</td><td class="no">Não</td></tr>
+
+      <tr><td>Resíduos orgânicos (restos de comida, cascas, folhas)</td><td class="no">Não</td></tr>
+      <tr><td>Isopor limpo (dependendo da coleta da sua cidade)</td><td class="yes">Sim</td></tr>
+
+      <tr><td>Roupa em bom estado (para doação ou reaproveitamento)</td><td class="yes">Sim</td></tr>
+      <tr><td>Tecido sujo ou rasgado sem reaproveitamento</td><td class="no">Não</td></tr>
+    </tbody>
+  </table>
+</section>
+
+  <section id="feedback">
+    <h2>Envie seu Feedback</h2>
+    <form id="feedbackForm">
+      <input type="text" id="fbName" placeholder="Nome" required>
+      <input type="email" id="fbEmail" placeholder="Email" required>
+      <textarea id="fbMessage" placeholder="Mensagem" required></textarea>
+      <button class="btn" type="submit">Enviar</button>
+    </form>
+    <p id="fbMsg"></p>
+  </section>  
+</main>
+
+<footer class="footer">
+  <p>&copy; 2025 
+    Gbe Igi🌱</p>
+</footer>
+
+
+
+<script src="script.js"></script>
+<script>
+  const startQuizBtn = document.getElementById('startQuizBtn');
+  startQuizBtn.addEventListener('click', () => {
+    document.getElementById('quizStartBox').style.display = 'none';
+    quizBox.style.display = 'block';
+    currentUser = {name: userNameInput.value.trim(), points: 0};
+    if(!currentUser.name) return alert("Digite seu nome!");
+    showQuestion();
+  });
+</script>
+</body>
+</html>
